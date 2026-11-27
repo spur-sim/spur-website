@@ -55,9 +55,10 @@ const tools = [
 ---
 
 <Base
-  title="How Spur compares"
+  title="How Spur Rail compares"
   description="How Spur differs from OpenTrack, RTC, AnyLogic and RailSys, and when to use each."
 >
+  <div class="container band">
   <div class="prose">
     <h1>How Spur compares</h1>
     <p class="lede">
@@ -141,6 +142,7 @@ const tools = [
       <a href="https://github.com/spur-sim/spur-website/issues">the website's issues</a>.
     </p>
   </div>
+  </div>
 </Base>
 
 <style>
@@ -179,7 +181,11 @@ const tools = [
     width: 9rem;
   }
   .ours {
-    box-shadow: inset 3px 0 0 var(--markup);
+    background: color-mix(in srgb, var(--line-amber) 14%, transparent);
+  }
+  thead th.ours {
+    background: var(--line-amber);
+    color: #1b1f27;
   }
   .small {
     font-size: 0.9rem;

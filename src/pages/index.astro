@@ -1,94 +1,289 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
 import Gallery from '../components/Gallery.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const steps = [
+  {
+    colour: 'var(--line-red)',
+    title: 'Draw the network',
+    text: 'Tracks, stations, crossovers and yards, at the level of sections: how long a train takes through each, and how many it holds.',
+  },
+  {
+    colour: 'var(--line-blue)',
+    title: 'Give it a timetable',
+    text: 'Trains run over routes against a schedule, the way the service is planned, or the way an option would run it.',
+  },
+  {
+    colour: 'var(--line-green)',
+    title: 'Run it many times',
+    text: 'Every run is one possible day, with its own delays. Hundreds of runs show how a scenario behaves, and how often it goes wrong.',
+  },
+];
+
+// Each piece of a network, with the schematic mark the Spur app draws for it.
+const pieces = [
+  {
+    colour: 'var(--line-red)',
+    title: 'Tracks',
+    text: 'Single or multiple, cut into blocks so trains can follow each other.',
+    mark: 'M6 30H90 M30 24V36 M54 24V36 M78 24V36',
+  },
+  {
+    colour: 'var(--line-blue)',
+    title: 'Stations',
+    text: 'Stopping and through tracks, with dwell times that vary from train to train.',
+    mark: 'M6 30H90 M26 18H70',
+  },
+  {
+    colour: 'var(--line-green)',
+    title: 'Crossovers and junctions',
+    text: 'Where routes cross and merge, and where trains wait for each other.',
+    mark: 'M6 18H90 M6 42H90 M30 42L66 18',
+  },
+  {
+    colour: 'var(--line-amber)',
+    title: 'Yards',
+    text: 'Where trains start and finish, and wait between trips.',
+    mark: 'M6 30H40 M40 30L60 16H90 M40 30H90 M40 30L60 44H90',
+  },
+  {
+    colour: 'var(--line-purple)',
+    title: 'Zones',
+    text: 'Groups of pieces only one train may hold at a time, such as a single-track run between passing places.',
+    mark: 'M6 30H90 M22 16H74V44H22Z',
+  },
+  {
+    colour: 'var(--line-teal)',
+    title: 'Randomness',
+    text: 'Running times, dwells and delays drawn from distributions, on seeds you can repeat.',
+    mark: 'M6 40L20 26L34 34L48 14L62 30L76 22L90 36',
+  },
+];
 ---
 
 <Base
-  title="Spur: rail network simulation"
-  description="Spur simulates how trains move through a rail network and delay each other, at the level of detail early planning questions need."
+  title="Spur Rail: rail network simulation"
+  description="Spur Rail simulates how trains move through a rail network and delay each other, at the level of detail early planning questions need."
 >
-  <section class="hero">
-    <h1>Rail simulation for the questions that come first</h1>
-    <p class="lede">
-      Spur simulates how trains move through a rail network and how they delay each other. It works
-      at the level of detail an early planning question needs: build a network in days rather than
-      months, run it hundreds of times, and see where it breaks.
-    </p>
+  <Hero />
+
+  <section class="container band">
+    <h2 class="section-title">How it works</h2>
+    <ol class="steps">
+      {
+        steps.map((s, i) => (
+          <li style={`--accent: ${s.colour}`}>
+            <span class="num">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
-  <div class="prose">
-    <h2>What Spur is</h2>
-    <p>
-      Spur is a <strong>mesoscopic</strong>, event-based simulation of a rail network. It doesn't
-      model train physics or individual signals. It models the network as a chain of pieces, each
-      with a time to pass through it and a limit on how many trains it holds:
-    </p>
-    <ul>
-      <li>
-        <strong>Tracks</strong>, single or multiple, cut into blocks so that trains can follow
-        each other.
-      </li>
-      <li>
-        <strong>Stations</strong> with stopping and through tracks, and a dwell time that varies
-        from train to train.
-      </li>
-      <li><strong>Crossovers, junctions and yards</strong>, and zones only one train may hold at a time.</li>
-    </ul>
-    <p>
-      Trains follow a timetable over routes through those pieces. When a train wants a piece another
-      train holds, it waits, and Spur records where and for how long. Running times, dwells and
-      delays are random, so one run is one possible day. Spur runs a scenario many times over to show
-      how it behaves on average, and how often it goes wrong.
-    </p>
+  <section class="container band">
+    <div class="prose">
+      <h2 class="section-title">What a network is made of</h2>
+      <p>
+        Spur Rail is a <strong>mesoscopic</strong>, event-based simulation. It doesn't model train
+        physics or individual signals. It models a network as pieces, each with a time to pass
+        through and a limit on how many trains it holds. When a train wants a piece another train
+        holds, it waits, and Spur records where and for how long.
+      </p>
+    </div>
+    <div class="cards">
+      {
+        pieces.map((p) => (
+          <article class="card" style={`--accent: ${p.colour}`}>
+            <svg viewBox="0 0 96 60" aria-hidden="true">
+              <path d={p.mark} />
+            </svg>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
 
-    <h2>Why this level of detail</h2>
-    <p>
-      The first questions about a rail project are usually broad. Can this corridor carry four more
-      trains an hour? Which of these three options is worth a detailed study? What happens to
-      punctuality if dwell times at the busiest station grow by a minute?
-    </p>
-    <p>
-      Microscopic simulators answer these questions precisely, but they need precise inputs:
-      signal positions, gradients, train performance curves and a calibrated timetable. That data
-      takes time and specialists to assemble, often before anyone knows whether the option is worth
-      it. Spur needs a track layout at the level of sections, running times and a timetable. It
-      gives answers that are approximate, quick and honest about their variability.
-    </p>
+  <section class="container band">
+    <div class="split">
+      <div class="prose">
+        <h2 class="section-title">Why this level of detail</h2>
+        <p>
+          The first questions about a rail project are broad. Can this corridor carry four more
+          trains an hour? Which of three options deserves a detailed study? What happens to
+          punctuality if dwells at the busiest station grow by a minute?
+        </p>
+        <p>
+          Microscopic simulators answer these precisely, but need precise inputs: signal positions,
+          gradients, train performance and a calibrated timetable. That takes specialists and time,
+          often before anyone knows whether the option is worth it. Spur Rail needs a track layout
+          by section, running times and a timetable, and gives answers that are approximate, quick
+          and honest about their variability.
+        </p>
+      </div>
+      <div class="prose">
+        <h2 class="section-title">What you get from it</h2>
+        <ul class="ticks">
+          <li>Punctuality and delays across many runs, not one deterministic day.</li>
+          <li>Where trains waited for each other, so you can see where capacity runs out.</li>
+          <li>
+            Scenarios compared on the same random draws, so a difference comes from the change and
+            not from chance.
+          </li>
+          <li>Sensitivity tests: add trains, or lengthen dwells, until the network breaks.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <h2>What you get from it</h2>
-    <ul>
-      <li>Punctuality and delays across many runs of a scenario, not one deterministic day.</li>
-      <li>Where trains waited for each other, so you can see where capacity runs out.</li>
-      <li>
-        Scenarios compared on the same random draws, so a difference between them comes from the
-        change and not from chance.
-      </li>
-      <li>Sensitivity tests, such as adding trains or lengthening dwells until a network breaks.</li>
-    </ul>
+  <section class="container band">
+    <Gallery />
+  </section>
 
-    <h2>How it's built</h2>
-    <p>
-      The simulation engine is an open-source Python library under the MIT licence, built on SimPy.
-      An open HTTP API runs scenarios as batches of runs. A browser app for drawing networks,
-      setting timetables and reading results is in development.
-    </p>
-
-    <h2>When to use something else</h2>
-    <p>
-      Spur doesn't replace detailed tools. Signalling design, final timetable checks, train
-      performance and energy studies need a microscopic simulator. Spur is for the questions you'd
-      want answered before you commit to one.
-      <a href={`${base}compare/`}>How Spur compares with OpenTrack, RTC, AnyLogic and RailSys</a>.
-    </p>
-  </div>
-
-  <Gallery />
+  <section class="cta">
+    <div class="container band">
+      <div class="prose">
+        <h2>Open at its core</h2>
+        <p>
+          The simulation engine is an open-source Python library under the MIT licence, and so is
+          the API that runs scenarios as batches. A browser app for drawing networks, setting
+          timetables and reading results is in development.
+        </p>
+        <p>
+          Spur Rail doesn't replace detailed tools. Signalling design, final timetable checks and
+          energy studies need a microscopic simulator. Spur Rail is for the questions you'd want
+          answered before you commit to one.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="button primary" href={`${base}compare/`}>How it compares</a>
+        <a class="button" href="https://github.com/spur-sim/spur">Spur on GitHub</a>
+        <a class="button" href="https://spur-sim.readthedocs.io/en/latest/">Documentation</a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .hero {
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--rule);
+  .section-title {
+    margin-top: 0;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .steps li {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 6px solid var(--accent);
+    border-radius: 8px;
+    padding: 1.25rem 1.25rem 0.5rem;
+  }
+  .num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-family: var(--font-mono);
+  }
+  .steps h3 {
+    margin-top: 0.75rem;
+  }
+  .cards {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem 0.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--accent);
+  }
+  .card svg {
+    width: 96px;
+    height: 60px;
+    display: block;
+  }
+  .card path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card h3 {
+    margin-top: 0.5rem;
+  }
+  .card p {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+  }
+  .split {
+    display: grid;
+    gap: 1rem 3rem;
+  }
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .ticks {
+    list-style: none;
+    padding: 0;
+  }
+  .ticks li {
+    position: relative;
+    padding-left: 1.75rem;
+    margin-bottom: 0.6rem;
+  }
+  .ticks li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    border: 3px solid var(--line-green);
+  }
+  .cta {
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+  }
+  .cta p {
+    color: var(--hero-muted);
+  }
+  .cta h2 {
+    margin-top: 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
   }
 </style>

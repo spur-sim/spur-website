@@ -42,7 +42,7 @@ const nav = [
               <path d="M54 12V34" />
             </g>
           </svg>
-          Spur
+          Spur Rail
         </a>
         <nav>
           {
@@ -56,12 +56,12 @@ const nav = [
         </nav>
       </div>
     </header>
-    <main class="container">
+    <main>
       <slot />
     </main>
     <footer class="container site-footer muted">
       <p>
-        Spur's engine and API are open source under the MIT licence:
+        Spur Rail runs on Spur, whose engine and API are open source under the MIT licence:
         <a href="https://github.com/spur-sim/spur">spur</a>,
         <a href="https://github.com/spur-sim/spur-api">spur-api</a>, and the
         <a href="https://spur-sim.readthedocs.io/en/latest/">documentation</a>.
@@ -115,10 +115,6 @@ const nav = [
   }
   nav a[aria-current='page'] {
     box-shadow: 0 2px 0 var(--markup);
-  }
-  main {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
   }
   .site-footer {
     border-top: 1px solid var(--rule);

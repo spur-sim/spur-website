@@ -1,5 +1,5 @@
-/* The same "drafting table" look as the Spur app: ink on warm paper, with
-   colour kept for what it means. */
+/* Ink on warm paper, as in the Spur app, with transit-map line colours for
+   the drawings, the step numbers and the cards. */
 :root {
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -14,6 +14,21 @@
   --markup: #b0256e;
   --mark: #744526;
   --running: #1c5cab;
+
+  /* Line colours, as on a transit map. */
+  --line-red: #e0452b;
+  --line-blue: #2f6fd6;
+  --line-green: #1f9d5c;
+  --line-amber: #f2a71b;
+  --line-purple: #8e44c2;
+  --line-teal: #0f9fb0;
+
+  /* The hero's drafting board. */
+  --hero-bg: #1b1f27;
+  --hero-panel: #222733;
+  --hero-grid: #2b3140;
+  --hero-ink: #f3f1ea;
+  --hero-muted: #b9b6ad;
 
   --measure: 44rem;
   --wide: 68rem;
@@ -32,6 +47,9 @@
     --markup: #e0619f;
     --mark: #c9916a;
     --running: #6c9fe0;
+    --hero-bg: #101217;
+    --hero-panel: #171a21;
+    --hero-grid: #222733;
     color-scheme: dark;
   }
 }
@@ -103,7 +121,33 @@ code {
   color: var(--ink-muted);
 }
 .lede {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--ink-muted);
   max-width: var(--measure);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.2;
+}
+.button.primary {
+  background: var(--line-amber);
+  border-color: var(--line-amber);
+  color: #1b1f27;
+}
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.band {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+.band + .band {
+  border-top: 1px solid var(--rule);
 }

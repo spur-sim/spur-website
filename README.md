@@ -1,10 +1,12 @@
 # spur-website
 
-The website for Spur: what it is and how it compares with other rail simulators. Built with [Astro](https://astro.build) and deployed to GitHub Pages on every push to `main`.
+The website for Spur Rail: what it is and how it compares with other rail simulators. Built with [Astro](https://astro.build) and deployed to GitHub Pages on every push to `main`.
 
 It lives at <https://spur-sim.github.io/spur-website/>, **unlisted**: anyone with the link can read it, but `robots.txt` and a `noindex` tag keep it out of search engines.
 
 ## Working on it
+
+Astro needs Node 22.23.4 or later (`.nvmrc` says 22).
 
 ```sh
 npm install
