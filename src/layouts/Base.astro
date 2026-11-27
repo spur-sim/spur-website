@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const nav = [
+  { href: base, label: 'What Spur is' },
+  { href: `${base}compare/`, label: 'How it compares' },
+];
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Unlisted for now: remove this and the robots.txt rule to go public. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container bar">
+        <a class="brand" href={base}>
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 46H59" />
+              <path d="M24 46C35 46 34 23 45 23H48" />
+              <path d="M54 12V34" />
+            </g>
+          </svg>
+          Spur
+        </a>
+        <nav>
+          {
+            nav.map((n) => (
+              <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>
+                {n.label}
+              </a>
+            ))
+          }
+          <a href="https://github.com/spur-sim/spur">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+    <footer class="container site-footer muted">
+      <p>
+        Spur's engine and API are open source under the MIT licence:
+        <a href="https://github.com/spur-sim/spur">spur</a>,
+        <a href="https://github.com/spur-sim/spur-api">spur-api</a>, and the
+        <a href="https://spur-sim.readthedocs.io/en/latest/">documentation</a>.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 1.15rem;
+    text-decoration: none;
+  }
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .brand path {
+    stroke: var(--mark);
+  }
+  nav {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink-muted);
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+  nav a[aria-current='page'] {
+    box-shadow: 0 2px 0 var(--markup);
+  }
+  main {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  .site-footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    font-size: 0.9rem;
+  }
+</style>

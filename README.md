@@ -1,0 +1,28 @@
+# spur-website
+
+The website for Spur: what it is and how it compares with other rail simulators. Built with [Astro](https://astro.build) and deployed to GitHub Pages on every push to `main`.
+
+It lives at <https://spur-sim.github.io/spur-website/>, **unlisted**: anyone with the link can read it, but `robots.txt` and a `noindex` tag keep it out of search engines.
+
+## Working on it
+
+```sh
+npm install
+npm run dev      # http://localhost:4321/spur-website/
+npm run build    # into dist/
+```
+
+- Pages are in `src/pages/`, and the shared header and footer in `src/layouts/Base.astro`.
+- The comparison table is the `rows` list at the top of `src/pages/compare.astro`.
+
+## Screenshots
+
+Drop images (PNG, JPEG or WebP) into `src/assets/screenshots/`. They appear on the home page in file name order, captioned from the name without its number prefix: `02-results-by-station.png` reads "Results by station". With no images, the section isn't shown.
+
+## Going public, and a domain
+
+- **To list it**, remove the `robots` meta tag in `src/layouts/Base.astro` and the `Disallow` rule in `public/robots.txt`.
+- **For a domain:**
+  1. Set `site` in `astro.config.mjs` to the domain and delete `base`.
+  2. Add `public/CNAME` containing the domain.
+  3. Point the domain's DNS at GitHub Pages and set it under the repo's Settings → Pages.

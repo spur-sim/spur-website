@@ -1,0 +1,60 @@
+---
+// Every image in src/assets/screenshots, in file name order. The caption is
+// the file name without its order prefix: 02-results-by-station.png reads
+// "Results by station". Renders nothing until there is an image.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/screenshots/*.{png,jpg,jpeg,webp}',
+  { eager: true },
+);
+const shots = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, mod]) => {
+    const name = path.split('/').pop()!.replace(/\.[^.]+$/, '');
+    const words = name.replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ');
+    return { src: mod.default, caption: words.charAt(0).toUpperCase() + words.slice(1) };
+  });
+---
+
+{
+  shots.length > 0 && (
+    <section>
+      <h2>Screenshots</h2>
+      <div class="grid">
+        {shots.map((s) => (
+          <figure>
+            <a href={s.src.src}>
+              <Image src={s.src} alt={s.caption} widths={[640, 1280]} sizes="(min-width: 760px) 50vw, 100vw" />
+            </a>
+            <figcaption class="muted">{s.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--panel);
+  }
+  figcaption {
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+  }
+</style>

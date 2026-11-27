@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<Base
+  title="Spur: rail network simulation"
+  description="Spur simulates how trains move through a rail network and delay each other, at the level of detail early planning questions need."
+>
+  <section class="hero">
+    <h1>Rail simulation for the questions that come first</h1>
+    <p class="lede">
+      Spur simulates how trains move through a rail network and how they delay each other. It works
+      at the level of detail an early planning question needs: build a network in days rather than
+      months, run it hundreds of times, and see where it breaks.
+    </p>
+  </section>
+
+  <div class="prose">
+    <h2>What Spur is</h2>
+    <p>
+      Spur is a <strong>mesoscopic</strong>, event-based simulation of a rail network. It doesn't
+      model train physics or individual signals. It models the network as a chain of pieces, each
+      with a time to pass through it and a limit on how many trains it holds:
+    </p>
+    <ul>
+      <li>
+        <strong>Tracks</strong>, single or multiple, cut into blocks so that trains can follow
+        each other.
+      </li>
+      <li>
+        <strong>Stations</strong> with stopping and through tracks, and a dwell time that varies
+        from train to train.
+      </li>
+      <li><strong>Crossovers, junctions and yards</strong>, and zones only one train may hold at a time.</li>
+    </ul>
+    <p>
+      Trains follow a timetable over routes through those pieces. When a train wants a piece another
+      train holds, it waits, and Spur records where and for how long. Running times, dwells and
+      delays are random, so one run is one possible day. Spur runs a scenario many times over to show
+      how it behaves on average, and how often it goes wrong.
+    </p>
+
+    <h2>Why this level of detail</h2>
+    <p>
+      The first questions about a rail project are usually broad. Can this corridor carry four more
+      trains an hour? Which of these three options is worth a detailed study? What happens to
+      punctuality if dwell times at the busiest station grow by a minute?
+    </p>
+    <p>
+      Microscopic simulators answer these questions precisely, but they need precise inputs:
+      signal positions, gradients, train performance curves and a calibrated timetable. That data
+      takes time and specialists to assemble, often before anyone knows whether the option is worth
+      it. Spur needs a track layout at the level of sections, running times and a timetable. It
+      gives answers that are approximate, quick and honest about their variability.
+    </p>
+
+    <h2>What you get from it</h2>
+    <ul>
+      <li>Punctuality and delays across many runs of a scenario, not one deterministic day.</li>
+      <li>Where trains waited for each other, so you can see where capacity runs out.</li>
+      <li>
+        Scenarios compared on the same random draws, so a difference between them comes from the
+        change and not from chance.
+      </li>
+      <li>Sensitivity tests, such as adding trains or lengthening dwells until a network breaks.</li>
+    </ul>
+
+    <h2>How it's built</h2>
+    <p>
+      The simulation engine is an open-source Python library under the MIT licence, built on SimPy.
+      An open HTTP API runs scenarios as batches of runs. A browser app for drawing networks,
+      setting timetables and reading results is in development.
+    </p>
+
+    <h2>When to use something else</h2>
+    <p>
+      Spur doesn't replace detailed tools. Signalling design, final timetable checks, train
+      performance and energy studies need a microscopic simulator. Spur is for the questions you'd
+      want answered before you commit to one.
+      <a href={`${base}compare/`}>How Spur compares with OpenTrack, RTC, AnyLogic and RailSys</a>.
+    </p>
+  </div>
+
+  <Gallery />
+</Base>
+
+<style>
+  .hero {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+</style>
