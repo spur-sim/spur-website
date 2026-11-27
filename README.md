@@ -23,7 +23,7 @@ Drop images (PNG, JPEG or WebP) into `src/assets/screenshots/`. They appear on t
 
 ## Photographs
 
-The strip under the hero shows every image in `src/assets/photos/`, in file name order. Describe each one (alt text and photographer) in the `about` list at the top of `src/components/PhotoStrip.astro`. Crop out logos, liveries and station names, so the strip doesn't suggest any operator uses Spur Rail.
+The strip under the hero shows every image in `src/assets/photos/`, in file name order. Describe each one (alt text and photographer) in the `about` list in `src/components/photos.ts`; the photographers are credited at the bottom of the home page. Crop out logos, liveries and station names, so the strip doesn't suggest any operator uses Spur Rail.
 
 ## Going public, and a domain
 
