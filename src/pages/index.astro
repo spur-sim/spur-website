@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Gallery from '../components/Gallery.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const steps = [
@@ -68,6 +69,7 @@ const pieces = [
   description="Spur Rail simulates how trains move through a rail network and delay each other, at the level of detail early planning questions need."
 >
   <Hero />
+  <PhotoStrip />
 
   <section class="container band">
     <h2 class="section-title">How it works</h2>

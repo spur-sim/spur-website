@@ -1,0 +1,94 @@
+---
+// A strip of railway photographs under the hero, edge to edge, each as wide as
+// its shape needs so the row fills the page at one height. Every image in
+// src/assets/photos, in file name order; describe each in `about` below.
+// Renders nothing until there is an image.
+//
+// Pick photos where the operator isn't the point: no readable logos, liveries
+// or station names, so nobody reads the strip as a list of customers.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// File name → what the photo shows, and who took it.
+const about: Record<string, { alt: string; by: string }> = {
+  '01-freight.jpg': { alt: 'A red electric locomotive hauling freight under catenary', by: 'Getty Images' },
+  '02-wagons.jpg': { alt: 'A line of old freight wagons beside a single track', by: 'Michael Denning' },
+  '03-high-speed.jpg': { alt: 'A high-speed train passing a platform', by: 'Getty Images' },
+  '04-four-tracks.jpg': { alt: 'Four tracks seen from above, running side by side', by: 'Matheus Bardemaker' },
+  '05-rail.jpg': { alt: 'Rails and ballast in low evening light', by: 'Paul-Alain Hunt' },
+};
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/photos/*.{png,jpg,jpeg,webp}',
+  { eager: true },
+);
+const photos = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, mod]) => {
+    const name = path.split('/').pop()!;
+    return { src: mod.default, alt: about[name]?.alt ?? '', by: about[name]?.by };
+  });
+const credits = [...new Set(photos.map((p) => p.by).filter(Boolean))];
+---
+
+{
+  photos.length > 0 && (
+    <section class="strip-wrap" aria-label="Railway photographs">
+      <div class="strip">
+        {photos.map((p) => (
+          <Image
+            src={p.src}
+            alt={p.alt}
+            widths={[480, 960]}
+            sizes="(min-width: 700px) 25vw, 50vw"
+            style={`flex-grow: ${(p.src.width / p.src.height).toFixed(3)}`}
+          />
+        ))}
+      </div>
+      {credits.length > 0 && (
+        <p class="container credit">Photographs by {credits.join(', ')}, on Unsplash.</p>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .strip-wrap {
+    background: var(--hero-bg);
+  }
+  .strip {
+    display: flex;
+    gap: 4px;
+    height: clamp(10rem, 20vw, 17rem);
+  }
+  .strip img {
+    flex-basis: 0;
+    flex-shrink: 1;
+    min-width: 0;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .credit {
+    margin: 0;
+    padding-top: 0.5rem;
+    padding-bottom: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--hero-muted);
+  }
+  /* On a phone, two to a row, the same height, up to four. */
+  @media (max-width: 699px) {
+    .strip {
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .strip img {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+    .strip img:nth-child(n + 5) {
+      display: none;
+    }
+  }
+</style>

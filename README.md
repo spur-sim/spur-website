@@ -21,6 +21,10 @@ npm run build    # into dist/
 
 Drop images (PNG, JPEG or WebP) into `src/assets/screenshots/`. They appear on the home page in file name order, captioned from the name without its number prefix: `02-results-by-station.png` reads "Results by station". With no images, the section isn't shown.
 
+## Photographs
+
+The strip under the hero shows every image in `src/assets/photos/`, in file name order. Describe each one (alt text and photographer) in the `about` list at the top of `src/components/PhotoStrip.astro`. Crop out logos, liveries and station names, so the strip doesn't suggest any operator uses Spur Rail.
+
 ## Going public, and a domain
 
 - **To list it**, remove the `robots` meta tag in `src/layouts/Base.astro` and the `Disallow` rule in `public/robots.txt`.
