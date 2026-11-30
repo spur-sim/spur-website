@@ -1,124 +1,62 @@
 ---
-// A transit-map schematic: corridors running in parallel through a central
-// station, a line crossing them, and trains moving along every line. The
-// motion stops for anyone who prefers reduced motion.
-const lines = [
-  { id: 'red', d: 'M-20 210 H1220', colour: 'var(--line-red)' },
-  { id: 'blue', d: 'M-20 60 H250 L370 180 H830 L950 60 H1220', colour: 'var(--line-blue)' },
-  { id: 'green', d: 'M-20 370 H290 L420 240 H780 L910 370 H1220', colour: 'var(--line-green)' },
-  { id: 'amber', d: 'M470 460 V360 L700 130 V-40', colour: 'var(--line-amber)' },
-  { id: 'purple', d: 'M1220 300 H1040 L980 240 H780', colour: 'var(--line-purple)' },
-];
-// [line, seconds for the whole line, start offset in seconds, reversed]
-const trains: [string, number, number, boolean][] = [
-  ['red', 14, 0, false],
-  ['red', 14, 7, true],
-  ['blue', 17, 2, false],
-  ['blue', 17, 11, true],
-  ['green', 16, 5, false],
-  ['green', 16, 13, true],
-  ['amber', 9, 1, false],
-  ['amber', 9, 5.5, true],
-  ['purple', 8, 3, true],
-];
-const stops: [number, number][] = [
-  [130, 60], [130, 210], [130, 370],
-  [1070, 60], [1070, 210], [1070, 370],
-  [470, 400], [700, 40], [1130, 300],
-  [300, 210], [900, 210],
-];
+// The headline, over a recording of the Spur app running a network. The clip
+// loops silently with no controls; anyone who prefers reduced motion, or has
+// no JavaScript, gets the still instead.
+import clip from '../assets/video/network.mp4';
+import still from '../assets/video/network-still.jpg';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="container inner">
-    <div class="copy">
-      <h1 id="hero-title">
-        See where your network breaks, before you design it in detail.
-      </h1>
-      <p class="lede">
-        Spur Rail simulates how trains move through a network and delay each other, at the level
-        of detail early planning questions need. Build a network in days, run it hundreds of
-        times, and compare options on the same random draws.
-      </p>
-      <div class="actions">
-        <a class="button primary" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}compare/`}>
-          How it compares
-        </a>
-        <a class="button" href="https://github.com/spur-sim/spur">The open-source engine</a>
-      </div>
-    </div>
-
-    <svg
-      class="map"
-      viewBox="0 0 1200 420"
-      role="img"
-      aria-label="A schematic rail network: coloured lines through a central station, with trains moving along them"
-    >
-      <defs>
-        <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-          <path d="M30 0H0V30" fill="none" stroke="var(--hero-grid)" stroke-width="1" />
-        </pattern>
-        {lines.map((l) => <path id={`line-${l.id}`} d={l.d} />)}
-      </defs>
-      <rect x="-20" y="-40" width="1240" height="500" fill="url(#grid)" />
-      {
-        lines.map((l) => (
-          <g>
-            <use href={`#line-${l.id}`} class="casing" />
-            <use href={`#line-${l.id}`} class="line" style={`stroke: ${l.colour}`} />
-          </g>
-        ))
-      }
-      {stops.map(([x, y]) => <circle class="stop" cx={x} cy={y} r="9" />)}
-      <rect class="station" x="575" y="160" width="50" height="100" rx="25" />
-      <text class="station-label" x="600" y="290" text-anchor="middle">Central</text>
-      {
-        trains.map(([line, dur, begin, back]) => (
-          <rect class="train" x="-16" y="-6" width="32" height="12" rx="6">
-            <animateMotion
-              dur={`${dur}s`}
-              begin={`${-begin}s`}
-              repeatCount="indefinite"
-              rotate="auto"
-              keyPoints={back ? '1;0' : '0;1'}
-              keyTimes="0;1"
-              calcMode="linear"
-            >
-              <mpath href={`#line-${line}`} />
-            </animateMotion>
-          </rect>
-        ))
-      }
-    </svg>
+<section class="container hero" aria-labelledby="hero-title">
+  <h1 id="hero-title">See where your network breaks, before you design it in detail.</h1>
+  <p class="lede">
+    Spur Rail simulates how trains move through a network and delay each other, at the level of
+    detail early planning questions need. Build a network in days, run it hundreds of times, and
+    compare options on the same random draws.
+  </p>
+  <div class="actions">
+    <a class="button primary" href={`${base}compare/`}>How it compares</a>
+    <a class="button" href="https://github.com/spur-sim/spur">The open-source engine</a>
   </div>
+
+  <figure>
+    <video
+      src={clip}
+      poster={still.src}
+      width="1092"
+      height="382"
+      preload="none"
+      muted
+      loop
+      playsinline
+      aria-label="A Spur Rail schematic of a rail network, with trains moving along the lines and stacking up at the central station"
+    ></video>
+    <figcaption class="muted">
+      An illustrative model based on Toronto-area rail lines. Not affiliated with or endorsed by
+      Metrolinx or VIA Rail.
+    </figcaption>
+  </figure>
 </section>
 
 <script>
-  // SMIL animations don't follow prefers-reduced-motion on their own.
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const video = document.querySelector<HTMLVideoElement>('.hero video');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const apply = () => {
-    document.querySelectorAll<SVGSVGElement>('svg.map').forEach((svg) => {
-      if (still.matches) {
-        svg.pauseAnimations();
-        svg.setCurrentTime(4);
-      } else {
-        svg.unpauseAnimations();
-      }
-    });
+    if (!video) return;
+    if (reduced.matches) {
+      video.pause();
+      video.load(); // back to the still
+    } else {
+      // A browser may refuse autoplay, such as to save data; the still stays.
+      video.play().catch(() => {});
+    }
   };
   apply();
-  still.addEventListener('change', apply);
+  reduced.addEventListener('change', apply);
 </script>
 
 <style>
   .hero {
-    background: var(--hero-bg);
-    color: var(--hero-ink);
-    overflow: hidden;
-  }
-  .inner {
-    display: grid;
-    gap: 2rem;
     padding-top: 3.5rem;
     padding-bottom: 2.5rem;
   }
@@ -127,7 +65,6 @@ const stops: [number, number][] = [
     margin-bottom: 1.25rem;
   }
   .lede {
-    color: var(--hero-muted);
     margin-bottom: 1.75rem;
   }
   .actions {
@@ -135,54 +72,28 @@ const stops: [number, number][] = [
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-  .map {
+  figure {
+    margin: 2.5rem 0 0;
+  }
+  /* The recording is on the app's own paper, so a thin border is frame enough
+     on the light page, and it sits as a light panel on the dark one. */
+  video {
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 10px;
-    background: var(--hero-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
   }
-  .casing {
-    fill: none;
-    stroke: var(--hero-panel);
-    stroke-width: 20;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
   }
-  .line {
-    fill: none;
-    stroke-width: 11;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .stop {
-    fill: var(--hero-panel);
-    stroke: var(--hero-ink);
-    stroke-width: 4;
-  }
-  .station {
-    fill: var(--hero-ink);
-    stroke: var(--hero-panel);
-    stroke-width: 5;
-  }
-  .station-label {
-    fill: var(--hero-muted);
-    font-family: var(--font-mono);
-    font-size: 18px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .train {
-    fill: var(--hero-ink);
-    stroke: var(--hero-panel);
-    stroke-width: 3;
-  }
-  @media (min-width: 960px) {
-    .inner {
-      grid-template-columns: 1fr 1.15fr;
-      align-items: center;
-      padding-top: 4.5rem;
-      padding-bottom: 4.5rem;
+  /* On a phone, only the middle of the network, so its labels can be read. */
+  @media (max-width: 699px) {
+    video {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 57% 50%;
     }
   }
 </style>

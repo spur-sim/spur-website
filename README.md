@@ -21,6 +21,10 @@ npm run build    # into dist/
 
 Drop images (PNG, JPEG or WebP) into `src/assets/screenshots/`. They appear on the home page in file name order, captioned from the name without its number prefix: `02-results-by-station.png` reads "Results by station". With no images, the section isn't shown.
 
+## The hero recording
+
+`src/assets/video/network.mp4` is a 20-second silent loop cut from a screen recording of the app, and `network-still.jpg` is the frame shown before it plays and to anyone who prefers reduced motion. Keep the caption in `src/components/Hero.astro` while the network is a real one.
+
 ## Photographs
 
 The strip under the hero shows every image in `src/assets/photos/`, in file name order. Describe each one (alt text and photographer) in the `about` list in `src/components/photos.ts`; the photographers are credited at the bottom of the home page. Crop out logos, liveries and station names, so the strip doesn't suggest any operator uses Spur Rail.

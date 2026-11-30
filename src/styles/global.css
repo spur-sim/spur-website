@@ -23,10 +23,8 @@
   --line-purple: #8e44c2;
   --line-teal: #0f9fb0;
 
-  /* The hero's drafting board. */
+  /* The closing section's drafting board. */
   --hero-bg: #1b1f27;
-  --hero-panel: #222733;
-  --hero-grid: #2b3140;
   --hero-ink: #f3f1ea;
   --hero-muted: #b9b6ad;
 
@@ -48,8 +46,6 @@
     --mark: #c9916a;
     --running: #6c9fe0;
     --hero-bg: #101217;
-    --hero-panel: #171a21;
-    --hero-grid: #222733;
     color-scheme: dark;
   }
 }
