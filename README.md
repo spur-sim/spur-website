@@ -23,7 +23,7 @@ Drop images (PNG, JPEG or WebP) into `src/assets/screenshots/`. They appear on t
 
 ## The hero recording
 
-`src/assets/video/network.mp4` is a 20-second silent loop cut from a screen recording of the app, and `network-still.jpg` is the frame shown before it plays and to anyone who prefers reduced motion. Keep the caption in `src/components/Hero.astro` while the network is a real one.
+`src/assets/video/network.mp4` is a 34-second silent loop cut from a screen recording of the app, and `network-still.jpg` is the frame shown before it plays and to anyone who prefers reduced motion.
 
 ## Photographs
 
