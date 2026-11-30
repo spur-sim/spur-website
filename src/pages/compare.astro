@@ -7,6 +7,7 @@ const rows = [
   {
     label: 'Level of detail',
     spur: 'Mesoscopic: sections with running and dwell times, capacities and randomness',
+    spreadsheet: 'Formulas: average times, headways and counts, without simulated trains',
     opentrack: 'Microscopic: signals, gradients, train performance',
     rtc: 'Detailed line model with dispatching logic',
     anylogic: 'Whatever you build: a general toolkit with rail elements',
@@ -15,6 +16,7 @@ const rows = [
   {
     label: 'Built for',
     spur: 'Early feasibility, comparing options, operations questions',
+    spreadsheet: 'First estimates of line capacity, fleet size and cycle times',
     opentrack: 'Capacity and timetable studies on detailed infrastructure',
     rtc: 'Dispatching and capacity on North American freight and shared corridors',
     anylogic: 'Yards, terminals, logistics, and models that mix rail with other systems',
@@ -23,6 +25,7 @@ const rows = [
   {
     label: 'Data needed',
     spur: 'Track layout by section, running times, a timetable',
+    spreadsheet: 'Headways, running and dwell times, or whatever the formulas need',
     opentrack: 'Detailed infrastructure, signalling and rolling stock',
     rtc: 'Detailed track, signals and train consists',
     anylogic: 'Depends on the model you build',
@@ -31,6 +34,7 @@ const rows = [
   {
     label: 'Randomness',
     spur: 'Built in: every scenario runs many times on seeded random draws',
+    spreadsheet: 'Often a fixed margin; random sampling can be added',
     opentrack: 'Stochastic delay distributions over repeated runs',
     rtc: 'Repeated runs with varied train departures and events',
     anylogic: 'Whatever you build in',
@@ -38,7 +42,8 @@ const rows = [
   },
   {
     label: 'Licence',
-    spur: 'Open-source engine and API (MIT)',
+    spur: 'Open-source engine and API (MIT); hosted app in development',
+    spreadsheet: 'Needs only a spreadsheet program; some published templates are free',
     opentrack: 'Commercial',
     rtc: 'Commercial',
     anylogic: 'Commercial, with a free learning edition',
@@ -47,6 +52,7 @@ const rows = [
 ];
 const tools = [
   { key: 'spur', name: 'Spur' },
+  { key: 'spreadsheet', name: 'Spreadsheet model' },
   { key: 'opentrack', name: 'OpenTrack' },
   { key: 'rtc', name: 'RTC' },
   { key: 'anylogic', name: 'AnyLogic' },
@@ -56,7 +62,7 @@ const tools = [
 
 <Base
   title="How Spur Rail compares"
-  description="How Spur differs from OpenTrack, RTC, AnyLogic and RailSys, and when to use each."
+  description="How Spur differs from spreadsheet models, OpenTrack, RTC, AnyLogic and RailSys, and when to use each."
 >
   <div class="container band">
   <div class="prose">
@@ -91,6 +97,19 @@ const tools = [
   </div>
 
   <div class="prose">
+    <h2>Spreadsheet models</h2>
+    <p>
+      Many early estimates start in a spreadsheet, often one built for the project. Published
+      examples exist too: the third edition of the
+      <a href="https://www.nationalacademies.org/publications/24766">Transit Capacity and Quality of Service Manual</a>
+      comes with a rail transit capacity spreadsheet. They're quick, easy to share, and a good fit
+      for a single line or a single bottleneck.
+    </p>
+    <p>
+      Spur picks up where trains start to affect each other. It runs the timetable over the whole
+      network, so a late train at one junction can hold up another, and the delay can spread.
+    </p>
+
     <h2>OpenTrack and RailSys</h2>
     <p>
       OpenTrack, which began at ETH Zürich, and RailSys, from RMCon, are microscopic simulators.
@@ -131,8 +150,9 @@ const tools = [
 
     <h2>Using them together</h2>
     <p>
-      These tools work at different stages. Spur fits at the start of a project, to test whether an
-      idea is feasible and which options to carry forward. A microscopic or dispatching model fits
+      These tools work at different stages. A spreadsheet can give the first rough estimate. Spur
+      fits next, still early in a project, to test whether an idea is feasible and which options to
+      carry forward. A microscopic or dispatching model fits
       later, to design and check the option that was chosen.
     </p>
 
@@ -156,7 +176,7 @@ const tools = [
   table {
     border-collapse: collapse;
     width: 100%;
-    min-width: 52rem;
+    min-width: 62rem;
     font-size: 0.92rem;
     line-height: 1.45;
   }

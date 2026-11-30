@@ -27,7 +27,7 @@ Drop images (PNG, JPEG or WebP) into `src/assets/screenshots/`. They appear on t
 
 ## Photographs
 
-The strip under the hero shows every image in `src/assets/photos/`, in file name order. Describe each one (alt text and photographer) in the `about` list in `src/components/photos.ts`; the photographers are credited at the bottom of the home page. Crop out logos, liveries and station names, so the strip doesn't suggest any operator uses Spur Rail.
+The strip under the hero shows every image in `src/assets/photos/`, in file name order. Describe each one (alt text and photographer) in the `about` list in `src/components/photos.ts`; the photographers are credited at the bottom of the home page. A livery or a small logo in the background is fine, as long as the strip doesn't read as a list of customers.
 
 ## Going public, and a domain
 
